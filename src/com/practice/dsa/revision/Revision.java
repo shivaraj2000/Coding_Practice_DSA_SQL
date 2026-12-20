@@ -242,6 +242,64 @@ public class Revision {
         }
     }
 
+    public static void validPalindromeBruteforce()
+    {
+        String input = "A man, a plan, a canal: Panama";
+        String cleaned=input.replaceAll("[^a-zA-Z0-9]","");
+        String finalCleanded=cleaned.toLowerCase();
+        int left=0;
+        int right=finalCleanded.length()-1;
+        int falg=1;
+        for(int i=0;i<finalCleanded.length()/2;i++)
+        {
+            if(finalCleanded.charAt(left)==finalCleanded.charAt(right))
+            {
+              left++;
+              right--;
+            }else
+            {
+                falg=-1;
+            }
+        }
+        if(falg==1)
+            System.out.println("palindrome");
+        else
+            System.out.println("Not palindrome");
+
+    }
+
+    public static void validPalindromeOptimized()
+    {
+        String input = "A man, a plan,a a canal: Panama";
+        int left=0;
+        int right=input.length()-1;
+        int falg=1;
+
+        while(left<right)
+        {
+            if(!Character.isLetterOrDigit(input.charAt(left)))
+                left++;
+            else if(!Character.isLetterOrDigit(input.charAt(right)))
+                right--;
+            else if(Character.toLowerCase(input.charAt(left))==Character.toLowerCase(input.charAt(right)))
+            {
+                left++;
+                right--;
+            }
+            else
+            {
+                falg=-1;
+                break;
+            }
+
+        }
+        if(falg==1)
+            System.out.println("palindrome");
+        else
+            System.out.println("Not palindrome");
+
+    }
+
 
     public static void main(String[] args)
     {
@@ -256,6 +314,9 @@ public class Revision {
         //r.topKFrequentOptimized();
 
         //r.ProductOfArrayBruteForce();
-        r.ProductOfArrayOptimized();
+        //r.ProductOfArrayOptimized();
+
+        //r.validPalindromeBruteforce();
+        r.validPalindromeOptimized();
     }
 }
